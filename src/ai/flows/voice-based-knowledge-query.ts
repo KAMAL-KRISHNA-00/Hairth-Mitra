@@ -43,7 +43,13 @@ export async function voiceBasedKnowledgeQuery(input: VoiceBasedKnowledgeQueryIn
 const knowledgeQueryPrompt = ai.definePrompt({
   name: 'knowledgeQueryPrompt',
   input: {schema: VoiceBasedKnowledgeQueryInputSchema},
-  output: {schema: VoiceBasedKnowledgeQueryOutputSchema},
+  output: {schema: z.object({
+    responseText: z.string().describe('The response to the user\'s query.'),
+    relevantArticles: z.array(z.object({
+      title: z.string(),
+      link: z.string()
+    })).describe('List of relevant articles from the knowledge hub.')
+  })},
   prompt: `You are an agricultural expert assisting a farmer in Kerala, India.  The farmer will ask a question via voice, and you must respond with helpful information, and include relevant articles from the knowledge hub.
 
   The farmer's location is: {{{farmerLocation}}}
@@ -69,11 +75,15 @@ const voiceBasedKnowledgeQueryFlow = ai.defineFlow(
   async input => {
     const {output} = await knowledgeQueryPrompt(input);
 
+    if (!output) {
+      throw new Error('No output from prompt');
+    }
+
     // Convert the response text to speech in Malayalam
-    const responseAudioDataUri = await speakText(output?.responseText ?? 'Sorry, I cannot provide an answer at the moment.');
+    const responseAudioDataUri = await speakText(output.responseText ?? 'Sorry, I cannot provide an answer at the moment.');
 
     return {
-      ...output!,
+      ...output,
       responseAudioDataUri: responseAudioDataUri,
     };
   }
