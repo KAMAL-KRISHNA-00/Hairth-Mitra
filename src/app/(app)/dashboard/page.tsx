@@ -82,11 +82,6 @@ export default function DashboardPage() {
         <CardHeader>
           <CardTitle className="font-headline">Kochi, Kerala</CardTitle>
         </CardHeader>
-        <CardContent>
-          <div className="h-[200px] w-full bg-muted rounded-lg flex items-center justify-center">
-            <p className="text-muted-foreground">Map will be here</p>
-          </div>
-        </CardContent>
       </Card>
 
       <Card>
