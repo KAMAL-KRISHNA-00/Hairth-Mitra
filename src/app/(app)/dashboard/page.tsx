@@ -20,6 +20,7 @@ import {
 } from 'lucide-react';
 import type { DailyForecast, Task } from '@/lib/types';
 import { cn } from '@/lib/utils';
+import Map from '@/components/Map';
 
 const today = new Date(2025, 8, 9);
 
@@ -81,6 +82,15 @@ export default function DashboardPage() {
       <Card>
         <CardHeader>
           <CardTitle className="font-headline">Kochi, Kerala</CardTitle>
+        </CardHeader>
+        <CardContent>
+            <Map />
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
+          <CardTitle className="font-headline">Current Weather</CardTitle>
         </CardHeader>
         <CardContent className="grid grid-cols-2 gap-4">
           <div className="flex items-center gap-4 col-span-2">
